@@ -46,7 +46,10 @@ jobs:
       - name: Register app if manifest still has the placeholder id
         run: |
           if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
-            forge register triage-compass --personal --accept-terms --non-interactive
+            forge developer-spaces --help || true
+            forge developer-spaces list --non-interactive || true
+            forge register --help || true
+            forge register triage-compass --personal --accept-terms --non-interactive --verbose
           else
             echo "Manifest already has a registered app id; skipping register."
           fi
