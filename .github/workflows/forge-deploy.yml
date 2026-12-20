@@ -43,9 +43,6 @@ jobs:
           echo "token length: ${#FORGE_API_TOKEN}"
           forge whoami --verbose --non-interactive || true
 
-      - name: Lint
-        run: forge lint --non-interactive
-
       - name: Register app if manifest still has the placeholder id
         run: |
           if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
@@ -65,6 +62,9 @@ jobs:
             git commit -m "Register Forge app id in manifest"
             git push
           fi
+
+      - name: Lint
+        run: forge lint --non-interactive
 
       - name: Deploy to development
         run: forge deploy --environment development --non-interactive
