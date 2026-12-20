@@ -48,7 +48,7 @@ jobs:
           if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
             forge developer-spaces create barimoko-agent --non-interactive || true
             forge developer-spaces list --non-interactive || true
-            forge register triage-compass --accept-terms --non-interactive
+            forge register triage-compass --developer-space-id 821aa119-13a4-4a76-885d-914494796960 --accept-terms --non-interactive
           else
             echo "Manifest already has a registered app id; skipping register."
           fi
