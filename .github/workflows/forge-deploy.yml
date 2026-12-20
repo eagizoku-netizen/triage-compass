@@ -1,0 +1,72 @@
+name: Forge deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forge-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      FORGE_NON_INTERACTIVE: "on"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install app dependencies
+        run: npm ci
+
+      - name: Install Forge CLI
+        run: npm install --global @forge/cli@16
+
+      - name: Disable usage analytics
+        run: forge settings set usage-analytics false --non-interactive
+
+      - name: Lint
+        run: forge lint --non-interactive
+
+      - name: Register app if manifest still has the placeholder id
+        run: |
+          if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
+            forge register triage-compass --personal --accept-terms --non-interactive
+          else
+            echo "Manifest already has a registered app id; skipping register."
+          fi
+
+      - name: Commit registered app id back to the repository
+        run: |
+          if git diff --quiet -- manifest.yml; then
+            echo "manifest.yml unchanged; nothing to commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "Register Forge app id in manifest"
+            git push
+          fi
+
+      - name: Deploy to development
+        run: forge deploy --environment development --non-interactive
+
+      - name: Install on development site (upgrade if already installed)
+        run: |
+          forge install --site barimoko-agent.atlassian.net --product jira --environment development --non-interactive \
+            || forge install --upgrade --site barimoko-agent.atlassian.net --product jira --environment development --non-interactive
+
+      - name: Deploy to production
+        run: forge deploy --environment production --non-interactive
