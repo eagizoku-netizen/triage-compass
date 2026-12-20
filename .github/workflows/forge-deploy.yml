@@ -37,6 +37,12 @@ jobs:
       - name: Disable usage analytics
         run: forge settings set usage-analytics false --non-interactive
 
+      - name: Debug auth (lengths only)
+        run: |
+          echo "email length: ${#FORGE_EMAIL}"
+          echo "token length: ${#FORGE_API_TOKEN}"
+          forge whoami --verbose --non-interactive || true
+
       - name: Lint
         run: forge lint --non-interactive
 
