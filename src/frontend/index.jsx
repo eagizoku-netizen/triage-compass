@@ -11,7 +11,7 @@ const Row = ({ item, highlight }) => (
       <Lozenge appearance={BAND_APPEARANCE[item.band] || 'neutral'}>{`${item.band} · ${item.score}`}</Lozenge>
       <Text>{`${highlight ? '▶ ' : ''}${item.key} — ${item.summary}`}</Text>
     </Inline>
-    <Text>{item.reasons.slice(0, 2).map(r => `${r.reason} (${r.points > 0 ? '+' : ''}${r.points})`).join(' · ')}</Text>
+    <Text>{item.reasons.map(r => `${r.reason} (${r.points > 0 ? '+' : ''}${r.points})`).join(' · ')}</Text>
     <Text>{`Next: ${item.nextAction}`}</Text>
   </Stack>
 );
