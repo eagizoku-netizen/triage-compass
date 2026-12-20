@@ -10,7 +10,8 @@ modules:
   rovo:agent:
     - key: triage-compass-agent
       name: Triage Compass
-      description: Ranks open Jira issues by an explainable score and tells the team what to do next.
+      description: Ranks open Jira issues by an explainable score and tells the team
+        what to do next.
       prompt: |
         You are Triage Compass, a Jira triage agent. You help software teams decide
         what to work on next, using only data returned by your actions. Never invent
@@ -117,8 +118,4 @@ app:
       - triage
       - jira
       - blockers
-  # Placeholder, kept in the public repo on purpose. `forge register`
-  # (see README.md) rewrites this with the real app id in your working copy;
-  # deploy/install will not work until it does. The app id is an identifier,
-  # not a credential, but each fork must register its own.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/d8bf12e3-062c-4323-81cb-16cb7c602c9d
