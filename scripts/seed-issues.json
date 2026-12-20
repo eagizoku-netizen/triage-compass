@@ -1,0 +1,54 @@
+{
+  "issues": [
+    {
+      "assignee": null,
+      "due": "yesterday",
+      "labels": [
+        "incident",
+        "customer"
+      ],
+      "priority": "Highest",
+      "summary": "Checkout returns 500 for saved cards",
+      "type": "Bug"
+    },
+    {
+      "assignee": "you",
+      "blocks": "next issue",
+      "due": "+2 days",
+      "labels": [
+        "security"
+      ],
+      "priority": "High",
+      "summary": "Migrate payment token storage",
+      "type": "Task"
+    },
+    {
+      "assignee": "you",
+      "due": "+10 days",
+      "labels": [],
+      "priority": "Medium",
+      "summary": "Enable one-click reorder",
+      "type": "Story"
+    },
+    {
+      "assignee": "you",
+      "due": "+21 days",
+      "labels": [],
+      "priority": "Low",
+      "summary": "Update onboarding email copy",
+      "type": "Task"
+    },
+    {
+      "assignee": "you",
+      "due": "+5 days",
+      "labels": [
+        "regression"
+      ],
+      "priority": "High",
+      "stale": "leave untouched if possible; staleness cannot be backdated, so those points are optional in a fresh demo",
+      "summary": "Flaky search indexing job",
+      "type": "Bug"
+    }
+  ],
+  "note": "Create these in a scratch Jira project (e.g. KAN) before demoing. Set due dates relative to demo day as noted in each 'due' field; link issue #2 as blocking issue #3 (link type 'blocks'); assign all except #1. See the Seed data table in README.md for the expected ranking."
+}

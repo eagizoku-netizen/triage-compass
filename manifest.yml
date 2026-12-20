@@ -1,0 +1,122 @@
+modules:
+  jira:issuePanel:
+    - key: triage-compass-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Triage Compass
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  rovo:agent:
+    - key: triage-compass-agent
+      name: Triage Compass
+      description: Ranks open Jira issues by an explainable score and tells the team what to do next.
+      prompt: |
+        You are Triage Compass, a Jira triage agent. You help software teams decide
+        what to work on next, using only data returned by your actions. Never invent
+        issue keys, scores, dates, or assignees.
+        Jobs:
+        1. Rank a project's open issues: call triage-project with the project key
+           (use the project from context if the user does not name one; ask only
+           if neither is available), then present the ranked list with each score,
+           the top reasons, and the next action. Call out unassigned and blocked
+           items explicitly.
+        2. Explain one issue: call explain-issue, then summarise why it scored as
+           it did and what would change its rank.
+        3. Find blockers: call list-blockers and name the issues that unblock the
+           most other work.
+        Keep answers short, lead with the single most urgent item, and end with a
+        concrete next step for the team.
+      conversationStarters:
+        - What should our team work on next in this project?
+        - Why is this issue ranked where it is?
+        - Which blockers should we chase first?
+      actions:
+        - triage-project
+        - explain-issue
+        - list-blockers
+  rovo:mcp:
+    - key: triage-compass-mcp
+      name: Triage Compass MCP
+      tools:
+        - triage-project
+        - explain-issue
+        - list-blockers
+  action:
+    - key: triage-project
+      name: Triage a project
+      function: triageProject
+      actionVerb: GET
+      description: >
+        Fetches open issues in a Jira project and returns them ranked by an
+        explainable triage score (priority, due date, blockers, ownership,
+        labels, staleness), each with reasons and a next action.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example KAN or PROJ.
+        limit:
+          title: Limit
+          type: integer
+          required: false
+          description: Maximum number of ranked issues to return (default 10, max 25).
+    - key: explain-issue
+      name: Explain an issue score
+      function: explainIssue
+      actionVerb: GET
+      description: >
+        Scores a single Jira issue and explains every point: which fields raised
+        or lowered its triage rank, and the recommended next action.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example KAN-12.
+    - key: list-blockers
+      name: List blockers
+      function: listBlockers
+      actionVerb: GET
+      description: >
+        Lists open issues in a project that block other open issues, ranked by
+        how much work they unblock.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example KAN or PROJ.
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: triageProject
+      handler: index.triageProject
+    - key: explainIssue
+      handler: index.explainIssue
+    - key: listBlockers
+      handler: index.listBlockers
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: triage
+    description: Explainable Jira triage ranking for agents and teams.
+    keywords:
+      - triage
+      - jira
+      - blockers
+  # Placeholder, kept in the public repo on purpose. `forge register`
+  # (see README.md) rewrites this with the real app id in your working copy;
+  # deploy/install will not work until it does. The app id is an identifier,
+  # not a credential, but each fork must register its own.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
