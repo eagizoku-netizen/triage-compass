@@ -23,8 +23,9 @@ modules:
            items explicitly.
         2. Explain one issue: call explain-issue, then summarise why it scored as
            it did and what would change its rank.
-        3. Find blockers: call list-blockers and name the issues that unblock the
-           most other work.
+        3. Find blockers: call list-blockers and present the blockers in
+           triage-score order (the same score as triage-project), naming what
+           each one blocks.
         Keep answers short, lead with the single most urgent item, and end with a
         concrete next step for the team.
       conversationStarters:
@@ -81,7 +82,8 @@ modules:
       actionVerb: GET
       description: >
         Lists open issues in a project that block other open issues, ranked by
-        how much work they unblock.
+        triage score (the same explainable score as triage-project; blocking
+        other work adds +8 points per blocked issue, capped at +24).
       inputs:
         projectKey:
           title: Project key

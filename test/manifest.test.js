@@ -24,6 +24,11 @@ test('agent and MCP reference the same three actions, all defined', () => {
     const occurrences = manifest.split(key).length - 1;
     assert.ok(occurrences >= 3, `${key} referenced ${occurrences} times`);
   }
+  // list-blockers sorts by triage score (rankIssues in src/index.js), not by
+  // blocked-issue count; every description must say so.
+  assert.match(manifest, /ranked by\s+triage score/);
+  assert.doesNotMatch(manifest, /how much work they unblock|unblock the\s+most/);
+  assert.match(indexJs, /Blockers in \$\{projectKey\}, by triage score:/);
 });
 
 test('every function handler in the manifest is exported from src/index.js', () => {
